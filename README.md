@@ -28,9 +28,17 @@ del entorno el agente da vueltas.
 
 **2. Un agente que consulta datos reales.** El segundo ejercicio da el salto a un modelo de
 lenguaje con herramientas: el LLM no ve el Excel de notas, pide `obtener_nota`,
-`calcular_media` o `listar_alumnos` y el código decide qué ejecutar y qué devolverle.
+`calcular_media` o `listar_alumnos` y el código decide qué ejecutar y qué devolverle. Con
+seis herramientas, la consulta «¿qué alumno tiene más asignaturas suspensas?» encadena siete
+llamadas por su cuenta.
 
 ![Arquitectura del agente](UT2-agentes/docs/arquitectura_agente.png)
+
+**3. El mismo agente, servido por MCP.** Los flujos de n8n incluyen un servidor y un cliente
+MCP: el agente descubre las herramientas en tiempo de ejecución en lugar de tenerlas
+declaradas en el código.
+
+![Flujo MCP](UT2-agentes/docs/flujo-mcp.png)
 
 ## Estructura
 
@@ -43,12 +51,23 @@ lenguaje con herramientas: el LLM no ve el Excel de notas, pide `obtener_nota`,
 │       └── arquitectura_dermasys.png
 └── UT2-agentes/
     ├── README.md
+    ├── parte2_agente_notas.ipynb
     ├── agente_notas.py
     ├── notas_clase.xlsx
+    ├── n8n/
+    │   ├── chatbot-notas.json
+    │   ├── mcp-servidor.json
+    │   ├── mcp-cliente.json
+    │   └── postales-automaticas.json
     └── docs/
         ├── agentes_jardin_informe.pdf
         ├── propuesta_automatizacion.pdf
-        └── arquitectura_agente.png
+        ├── comparativa-plataformas.pdf
+        ├── arquitectura_agente.png
+        ├── flujo-mcp.png
+        ├── respuesta-mcp.png
+        ├── flujo-postales.png
+        └── postales-recibidas.png
 ```
 
 ## Nota sobre el informe de UT1

@@ -1,0 +1,79 @@
+{
+  "name": "Comunicación entre agentes - FLUJO C1",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "1c8cd321-0cb4-4b3f-a8bc-87d6521ebf7e"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        -2208,
+        -176
+      ],
+      "id": "fee43fb9-e2b1-48f2-aed1-9d2b51a18116",
+      "name": "MCP_SERVER",
+      "webhookId": "1c8cd321-0cb4-4b3f-a8bc-87d6521ebf7e"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs",
+          "mode": "list",
+          "cachedResultName": "notas_clase",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 517960958,
+          "mode": "list",
+          "cachedResultName": "Notas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs/edit#gid=517960958"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -2128,
+        64
+      ],
+      "id": "99c58ee2-f0da-48e5-9bdf-601ffd1dcce8",
+      "name": "consultar_notas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ddIkwCHB7n4or3ms",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "consultar_notas": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SERVER",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e28d9690-d4c5-4332-bb00-30dd296a9dbc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ebb19b6dee389220aac766580a50e854e66a676e5349639ffbcaa186374223f"
+  },
+  "nodeGroups": [],
+  "id": "zw7tyvb5R2HKo7c4",
+  "tags": []
+}

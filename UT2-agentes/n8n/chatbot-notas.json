@@ -1,0 +1,163 @@
+{
+  "name": "Chatbot de notas",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1328,
+        -240
+      ],
+      "id": "637d3926-ce92-4d77-868c-b01c8f18ae72",
+      "name": "When chat message received",
+      "webhookId": "cb6a47c0-8607-401e-9549-b55e1630068a"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres un asistente académico. Consulta siempre las herramientas antes de responder."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1040,
+        -240
+      ],
+      "id": "71c4e8e7-0392-4f8a-9c68-6902ff619030",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        0
+      ],
+      "id": "847e0513-d868-4bbc-b1a3-56201196ce69",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "mtDBc5RuaRNy1D7k",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -960,
+        0
+      ],
+      "id": "017174d3-a878-4f27-9ad0-64ed394977c5",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs",
+          "mode": "list",
+          "cachedResultName": "notas_clase",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 517960958,
+          "mode": "list",
+          "cachedResultName": "Notas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a5Fx7uQaGc6x5-dJ5AZsOqtV9GwPaKgD-0dhAYOYeFs/edit#gid=517960958"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -832,
+        0
+      ],
+      "id": "b252defb-c9f8-4b4f-8a85-6620b83bde22",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ddIkwCHB7n4or3ms",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0488dfb0-04e6-4a14-9981-b73c27fc3e08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ebb19b6dee389220aac766580a50e854e66a676e5349639ffbcaa186374223f"
+  },
+  "nodeGroups": [],
+  "id": "82PESzdcF5cMZ75H",
+  "tags": []
+}

@@ -1,0 +1,777 @@
+{
+  "name": "Postales Navideñas Automáticas",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1248,
+        -592
+      ],
+      "id": "d2d14800-af43-48f4-894d-734e411ad3a0",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk",
+          "mode": "list",
+          "cachedResultName": "destinatarios_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1138245872,
+          "mode": "list",
+          "cachedResultName": "Destinatarios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit#gid=1138245872"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1024,
+        -592
+      ],
+      "id": "5ec2016a-05bc-435c-ae61-a7f2c2ded728",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ddIkwCHB7n4or3ms",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "2dab9ec9-f523-466f-b927-2d3a31a6ab43",
+                    "leftValue": "={{ $json.Tono }}",
+                    "rightValue": "formal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "82000018-6eb2-4ffb-bcdb-1d5f1be5ba5d",
+                    "leftValue": "={{ $json.Tono }}",
+                    "rightValue": "informal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5e6103ee-5698-466c-9875-d1df06a563c4",
+                    "leftValue": "={{ $json.Tono }}",
+                    "rightValue": "divertido",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -800,
+        -608
+      ],
+      "id": "04cbbb7b-65bc-4609-9300-c2ee81d76a40",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -352,
+        -608
+      ],
+      "id": "232948d0-89b3-4017-a44e-2fed3f7545b4",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Feliz Navidad  {{ $json.Nombre }}",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>¡Felices Fiestas!</title>\n</head>\n<body style=\"margin: 0; padding: 24px; background-color: #ecfdf5; font-family: Arial, Helvetica, sans-serif; color: #14532d;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"max-width: 600px; width: 100%; background-color: #ffffff; border: 2px solid #86efac; border-radius: 16px; overflow: hidden;\">\n          <!-- Cabecera -->\n          <tr>\n            <td style=\"background-color: #15803d; color: #ffffff; padding: 28px 32px; text-align: center;\">\n              <div style=\"font-size: 28px; margin-bottom: 8px;\">🎄 ✨ 🎁 🌟 🎄</div>\n              <p style=\"margin: 0; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #dcfce7;\">\n                ¡Ya están aquí las fiestas!\n              </p>\n              <h1 style=\"margin: 8px 0 0; font-size: 24px; color: #ffffff;\">\n                ¡Felices Fiestas y Buena Entrada de Año!\n              </h1>\n            </td>\n          </tr>\n\n          <!-- Cuerpo principal -->\n          <tr>\n            <td style=\"padding: 32px; font-size: 15px; line-height: 1.7; color: #166534;\">\n              <p style=\"margin-top: 0; font-size: 18px; color: #14532d;\">\n                👋 <strong>¡Hola, {{$json.Nombre}}!</strong>\n              </p>\n\n              <p>\n                ☕✨ Qué rápido pasa el tiempo y qué bien sienta hacer una pausa en el ritmo del día a día para celebrar estas fechas tan especiales.\n              </p>\n\n              <p>\n                🎶🏡 Ojalá estos días te sirvan para desconectar, recargar pilas, compartir buenos ratos con la gente que te importa y disfrutar sin prisas de todo lo bueno que traen estas fiestas.\n              </p>\n\n              <!-- Caja de buenos deseos -->\n              <div style=\"margin: 24px 0; padding: 20px 22px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;\">\n                <p style=\"margin: 0 0 12px; font-weight: bold; color: #15803d; font-size: 16px;\">\n                  🎁 Lo que te deseamos de corazón:\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  🕯️ Que no falten las charlas largas, las risas y los planes que apetecen.\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  🍀 Que el año nuevo venga cargado de salud, alegría y buenos momentos.\n                </p>\n                <p style=\"margin: 0;\">\n                  🚀 Que cada proyecto que empieces salga genial y te motive un montón.\n                </p>\n              </div>\n\n              <p>\n                🥂🎉 Pásalo en grande estas Navidades, cuídate mucho y entra con muy buen pie en el año que viene.\n              </p>\n\n              <p style=\"margin-bottom: 0; color: #14532d;\">\n                💚 <strong>¡Un abrazo enorme!</strong><br>\n                🌟 Equipo de Automatización · Flujo n8n\n              </p>\n            </td>\n          </tr>\n\n          <!-- Pie -->\n          <tr>\n            <td style=\"background-color: #dcfce7; padding: 16px 32px; text-align: center; font-size: 13px; font-weight: bold; color: #166534;\">\n              🎄 🎁 ✨ ¡Felices Fiestas, {{$json.Nombre}}! ✨ 🎁 🎄\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        -592
+      ],
+      "id": "d61bc381-cc63-4c78-889e-8afb35ae419b",
+      "name": "Send a message: Informal",
+      "webhookId": "f1be1db9-e797-42ed-bc36-29c139321968",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qCjcvRZy0Yccacii",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Feliz Navidad  {{ $json.Nombre }}",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>¡Modo Navidad Activado!</title>\n</head>\n<body style=\"margin: 0; padding: 24px; background-color: #fef3c7; font-family: 'Trebuchet MS', Arial, sans-serif; color: #7c2d12;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"max-width: 600px; width: 100%; background-color: #fffbeb; border: 2px dashed #dc2626; border-radius: 18px; overflow: hidden;\">\n          <!-- Cabecera -->\n          <tr>\n            <td style=\"background-color: #dc2626; color: #ffffff; padding: 28px 32px; text-align: center;\">\n              <div style=\"font-size: 28px; margin-bottom: 8px;\">🎅 🛷 🔔 🦌 🎄</div>\n              <p style=\"margin: 0; font-size: 12px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #fde68a;\">\n                Alerta navideña de máxima prioridad\n              </p>\n              <h1 style=\"margin: 8px 0 0; font-size: 25px; color: #ffffff;\">\n                ¡MODO NAVIDAD ACTIVADO!\n              </h1>\n            </td>\n          </tr>\n\n          <!-- Cuerpo principal -->\n          <tr>\n            <td style=\"padding: 32px; font-size: 15px; line-height: 1.7; color: #78350f;\">\n              <p style=\"margin-top: 0; font-size: 19px; color: #991b1b;\">\n                🎉 <strong>¡Ey, {{$json.Nombre}}!</strong>\n              </p>\n\n              <p>\n                🍪🍫 Atención, porque los renos ya están calentando motores, los villancicos amenazan con aparecer en cualquier esquina y las bandejas de turrones, polvorones y mazapanes se multiplican por arte de magia.\n              </p>\n\n              <p>\n                🕺💃 Es el momento oficial de colgar las prisas, ponerse el jersey más navideño del armario (cuanto más llamativo, mejor) y celebrar que hemos llegado hasta aquí con energía.\n              </p>\n\n              <!-- Caja divertida -->\n              <div style=\"margin: 24px 0; padding: 20px 22px; background-color: #ffffff; border: 2px solid #f59e0b; border-radius: 14px;\">\n                <p style=\"margin: 0 0 12px; font-weight: bold; color: #dc2626; font-size: 16px;\">\n                  📋 Protocolo oficial de supervivencia navideña:\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  🍬 Negociar con responsabilidad la ración diaria de dulces navideños.\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  😂 Acumular carcajadas, anécdotas épicas y cero dramas innecesarios.\n                </p>\n                <p style=\"margin: 0;\">\n                  🎆 Arrancar el año nuevo con pilas cargadas, buena vibra y ganas de comerse el mundo.\n                </p>\n              </div>\n\n              <p>\n                🥳🎊 Que no te falte alegría ni un buen brindis, y que el año nuevo venga cargado de sorpresas buenísimas.\n              </p>\n\n              <p style=\"margin-bottom: 0; color: #991b1b;\">\n                🎅🎄 <strong>¡A tope con las fiestas y feliz año nuevo!</strong><br>\n                🎁✨ Equipo de Automatización · Flujo n8n\n              </p>\n            </td>\n          </tr>\n\n          <!-- Pie -->\n          <tr>\n            <td style=\"background-color: #fde68a; padding: 16px 32px; text-align: center; font-size: 13px; font-weight: bold; color: #991b1b;\">\n              🎅 🍪 🎶 ¡Felices Fiestas, {{$json.Nombre}}! 🎶 🍪 🎅\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        -400
+      ],
+      "id": "e03c0b62-d43a-4f3f-8770-798941458f93",
+      "name": "Send a message: Divertido",
+      "webhookId": "5827ef42-1f3f-43a6-86b3-57da63f0a996",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qCjcvRZy0Yccacii",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "=Feliz Navidad  {{ $json.Nombre }}",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Felicitación de Fiestas</title>\n</head>\n<body style=\"margin: 0; padding: 24px; background-color: #f1f5f9; font-family: Georgia, 'Times New Roman', serif; color: #1e293b;\">\n  <table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\n    <tr>\n      <td align=\"center\">\n        <table role=\"presentation\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"max-width: 600px; width: 100%; background-color: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden;\">\n          <!-- Cabecera -->\n          <tr>\n            <td style=\"background-color: #1e3a8a; color: #ffffff; padding: 28px 32px; text-align: center;\">\n              <div style=\"font-size: 26px; margin-bottom: 8px;\">🎄</div>\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #bfdbfe;\">\n                Felicitación Institucional de Navidad y Año Nuevo\n              </p>\n              <h1 style=\"margin: 10px 0 0; font-size: 24px; font-weight: normal; color: #ffffff;\">\n                Felices Fiestas y Próspero Año Nuevo\n              </h1>\n            </td>\n          </tr>\n\n          <!-- Cuerpo principal -->\n          <tr>\n            <td style=\"padding: 32px; font-size: 15px; line-height: 1.7; color: #334155;\">\n              <p style=\"margin-top: 0; font-size: 17px; color: #0f172a;\">\n              <strong>Estimado/a {{$json.Nombre}},</strong>\n              </p>\n\n              <p>\n                Con motivo de la llegada de estas señaladas fechas navideñas, queremos trasladarle nuestro más cordial saludo y nuestra sincera gratitud por la colaboración, el compromiso y la dedicación compartidos a lo largo de este año.\n              </p>\n\n              <p>\n                Estos días representan una ocasión propicia para hacer balance de lo alcanzado, reforzar los vínculos profesionales y afrontar los próximos retos con serenidad, rigor y renovadas perspectivas.\n              </p>\n\n              <!-- Bloque destacado de deseos -->\n              <div style=\"margin: 24px 0; padding: 18px 22px; background-color: #f8fafc; border-left: 4px solid #1e3a8a; border-radius: 6px;\">\n                <p style=\"margin: 0 0 10px; font-weight: bold; color: #1e3a8a;\">\n                  📜 Nuestros mejores deseos para estas fechas:\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  🎄 Que disfrute de unas entrañables fiestas en compañía de su familia y seres queridos.\n                </p>\n                <p style=\"margin: 0 0 8px;\">\n                  🤝 Que el nuevo año traiga salud, bienestar y continuidad en los proyectos compartidos.\n                </p>\n                <p style=\"margin: 0;\">\n                  📈 Que cada etapa que comience esté marcada por el acierto y la estabilidad.\n                </p>\n              </div>\n\n              <p>\n                🥂 Reciba un respetuoso saludo y nuestros más cordiales deseos de paz y prosperidad para el año que comienza.\n              </p>\n\n              <p style=\"margin-bottom: 0; color: #0f172a;\">\n                <strong>Atentamente,</strong><br>\n                Equipo de Automatización · Flujo n8n\n              </p>\n            </td>\n          </tr>\n\n          <!-- Pie -->\n          <tr>\n            <td style=\"background-color: #f1f5f9; padding: 16px 32px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;\">\n              Feliz Navidad y Próspero Año Nuevo \n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        -784
+      ],
+      "id": "9b3ad141-d88d-498d-ab52-9f42b8e680b2",
+      "name": "Send a message: Formal",
+      "webhookId": "2fba53e5-e1ca-49e7-a53b-ab2f349b7faa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qCjcvRZy0Yccacii",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk",
+          "mode": "list",
+          "cachedResultName": "destinatarios_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1138245872,
+          "mode": "list",
+          "cachedResultName": "Destinatarios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit#gid=1138245872"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Apellidos",
+              "displayName": "Apellidos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tono",
+              "displayName": "Tono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        -592
+      ],
+      "id": "a0211b78-e31e-4ebc-84b0-2d38d3d85d3e",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ddIkwCHB7n4or3ms",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -592
+      ],
+      "id": "813c20af-ddcb-492c-b086-b59649cff236",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk",
+          "mode": "list",
+          "cachedResultName": "destinatarios_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1138245872,
+          "mode": "list",
+          "cachedResultName": "Destinatarios",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1biIPsyogzfa1QPQ1Z_yDCNbHnxUW7aqMjSgQDC4E1Uk/edit#gid=1138245872"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        -592
+      ],
+      "id": "ebf3498f-6979-4f2e-8784-7466d9eefc5c",
+      "name": "Leer valores",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ddIkwCHB7n4or3ms",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "Email"
+            }
+          ]
+        },
+        "fieldsToSplitBy": "Tono",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        -592
+      ],
+      "id": "aacf98d9-7b2e-4f73-99bf-45d4ef52f765",
+      "name": "Summarize"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        992,
+        -592
+      ],
+      "id": "46ec01e1-d0b5-4955-aeef-ff56cef53c85",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer TU_CLAVE_GROQ"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"openai/gpt-oss-20b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify($json.promt) }}\n    }\n  ],\n  \"max_tokens\": 2000\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1216,
+        -592
+      ],
+      "id": "9de5032a-02a6-4784-9b99-e3fd6da07a5d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f9c3b4d0-3688-42f3-a1e6-a553558f8217",
+              "name": "promt",
+              "value": "={{ 'Genera un informe del envío de la postal navideña. Datos: ' + $input.all().map(i => 'Tono ' + i.json.Tono + ': ' + i.json.count_Email + ' correos').join(', ') + '. Incluye total enviados, desglose por tono y resumen ejecutivo. Devuelve primero texto plano y luego HTML separados por ---HTML---' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        768,
+        -592
+      ],
+      "id": "917ced97-0910-4286-a6f9-c83a395c8d26",
+      "name": "promt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.html2pdf.app/v1/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "TU_CLAVE_HTML2PDF"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "html",
+              "value": "={{ $json.html }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1664,
+        -592
+      ],
+      "id": "695e745c-003e-41e4-b164-42148f0ce364",
+      "name": "Permitir PDF"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3e9792cc-a9df-4e3e-9e0d-a4fe7bb40baa",
+              "name": "texto_plano",
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
+            },
+            {
+              "id": "1edf0cca-fed2-4bb8-8a90-d85d3720d11e",
+              "name": "html",
+              "value": "={{ (($json.choices[0]?.message?.content || '').split('---HTML---')[1] || '').trim().replace(/^```html\\n?/, '').replace(/```$/, '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1440,
+        -592
+      ],
+      "id": "6c65a0e8-6bc5-48c3-91ac-a7d11c6d91d0",
+      "name": "Saca texto"
+    },
+    {
+      "parameters": {
+        "sendTo": "destinatario@ejemplo.com",
+        "subject": "Informe postal navideño",
+        "message": "={{ $json.html }}",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1888,
+        -592
+      ],
+      "id": "e4115d44-411c-4524-9a6b-44dac260ba9a",
+      "name": "Send a message",
+      "webhookId": "95b7b10a-73e2-4c91-b51e-2e8420dd9343",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qCjcvRZy0Yccacii",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1072683457",
+        "text": "={{ $('Saca texto').item.json.texto_plano.split('---HTML---')[0].replace(/```[\\s\\S]*?```/g, '').replace(/<[^>]+>/g, '').trim() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2112,
+        -592
+      ],
+      "id": "7197ab1d-ce3b-40cf-820b-924fb42ab99e",
+      "name": "Send a text message",
+      "webhookId": "912879b6-5604-4a9a-872b-bc06cb35f551",
+      "credentials": {
+        "telegramApi": {
+          "id": "3IgKG89fl6LRFcYD",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message: Formal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message: Informal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message: Divertido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message: Informal": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send a message: Divertido": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Send a message: Formal": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Leer valores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer valores": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "promt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Saca texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "promt": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Permitir PDF": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Saca texto": {
+      "main": [
+        [
+          {
+            "node": "Permitir PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3db6f6e1-e5fb-43c5-bf99-2a76dd642e36",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ebb19b6dee389220aac766580a50e854e66a676e5349639ffbcaa186374223f"
+  },
+  "nodeGroups": [],
+  "id": "bpQJjUNwWZOhwxZT",
+  "tags": []
+}

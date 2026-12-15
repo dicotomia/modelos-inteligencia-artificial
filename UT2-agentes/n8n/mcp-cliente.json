@@ -1,0 +1,148 @@
+{
+  "name": "Comunicación entre agentes - FLUJO C2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1584,
+        -240
+      ],
+      "id": "a640596e-7ff3-4934-9f43-99c86d07b731",
+      "name": "When chat message received",
+      "webhookId": "b10de7f2-a106-4c0c-8181-b9d90a77f2fb"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres un asistente académico. Consulta siempre las herramientas antes de responder."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -1296,
+        -240
+      ],
+      "id": "4dc5741b-4b47-4c74-bfc6-179cc670fd64",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen/qwen3.8-27b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1344,
+        0
+      ],
+      "id": "e4793b04-21d9-4e16-9698-91803b092d16",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "mtDBc5RuaRNy1D7k",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -1216,
+        0
+      ],
+      "id": "2a7e972e-3695-4d18-a27c-c192ad5b631e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "http://localhost:5678/mcp/1c8cd321-0cb4-4b3f-a8bc-87d6521ebf7e",
+        "include": "selected",
+        "includeTools": [
+          "consultar_notas"
+        ],
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        -1088,
+        0
+      ],
+      "id": "d8a30376-f646-4ec6-adba-f14a1c76be0a",
+      "name": "MCP Client"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "08534197-5434-4658-86e7-10c48e843967",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ebb19b6dee389220aac766580a50e854e66a676e5349639ffbcaa186374223f"
+  },
+  "nodeGroups": [],
+  "id": "Sg9nmzusLJO6x0gA",
+  "tags": []
+}
